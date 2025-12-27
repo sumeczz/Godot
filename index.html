@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vampire Survivors Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- HUD Overlay -->
+        <div id="hud" class="overlay">
+            <div class="hud-row">
+                <div class="hud-item">
+                    <span class="hud-label">VLNA</span>
+                    <span id="waveCount" class="hud-value">1</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">ŽIVOTY</span>
+                    <div class="health-container">
+                        <div id="healthBar" class="health-bar"></div>
+                        <span id="healthText" class="health-text">100/100</span>
+                    </div>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">MINCE</span>
+                    <span id="coinCount" class="hud-value">0</span>
+                </div>
+            </div>
+            <div class="hud-row">
+                <div class="hud-item">
+                    <span class="hud-label">NEPŘÁTELÉ</span>
+                    <span id="enemyCount" class="hud-value">0/10</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">SKÓRE</span>
+                    <span id="score" class="hud-value">0</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Start Screen -->
+        <div id="startScreen" class="screen overlay">
+            <h1>VAMPIRE SURVIVORS CLONE</h1>
+            <div class="instructions">
+                <h2>OVLÁDÁNÍ</h2>
+                <p>• <strong>WASD / ŠIPKY</strong> - Pohyb</p>
+                <p>• <strong>P</strong> - Pauza</p>
+                <p>• <strong>R</strong> - Restart</p>
+                <p>• Útočíš automaticky na nepřátele</p>
+                <p>• Přežij co nejvíce vln</p>
+                <p>• Po každé vlně si vyber upgrade</p>
+            </div>
+            <div class="high-score">
+                <p>REKORD: <span id="highScoreDisplay">0</span></p>
+            </div>
+            <button id="startButton" class="button">ZAČÍT HRU</button>
+        </div>
+        
+        <!-- Upgrade Screen -->
+        <div id="upgradeScreen" class="screen overlay" style="display: none;">
+            <h2>UPGRADE NA VYBRÁNÍ</h2>
+            <p class="wave-complete">Vlna <span id="completedWave">1</span> dokončena!</p>
+            <div id="upgradeOptions" class="upgrade-options">
+                <!-- Dynamicky generováno -->
+            </div>
+            <button id="nextWaveButton" class="button">POKRAČOVAT</button>
+        </div>
+        
+        <!-- Game Over Screen -->
+        <div id="gameOverScreen" class="screen overlay" style="display: none;">
+            <h2>GAME OVER</h2>
+            <p class="result">Dokončeno vln: <span id="finalWave">1</span></p>
+            <p class="result">Celkové skóre: <span id="finalScore">0</span></p>
+            <p class="result">Nasbírané mince: <span id="finalCoins">0</span></p>
+            <div class="high-score">
+                <p>TVŮJ REKORD: <span id="finalHighScore">0</span></p>
+            </div>
+            <button id="restartButton" class="button">HRÁT ZNOVU</button>
+        </div>
+        
+        <!-- Pause Screen -->
+        <div id="pauseScreen" class="screen overlay" style="display: none;">
+            <h2>PAUZA</h2>
+            <p>Stiskni P pro pokračování</p>
+            <button id="resumeButton" class="button">POKRAČOVAT</button>
+            <button id="quitButton" class="button">UKONČIT HRU</button>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/Player.js"></script>
+    <script src="js/Enemy.js"></script>
+    <script src="js/Bullet.js"></script>
+    <script src="js/Coin.js"></script>
+    <script src="js/Upgrade.js"></script>
+    <script src="js/InputHandler.js"></script>
+    <script src="js/UI.js"></script>
+    <script src="js/Game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
